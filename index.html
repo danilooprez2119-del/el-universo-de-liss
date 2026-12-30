@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El universo de Liss ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 40%, #45245f, #17102f 60%, #080817);
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: shine 2s infinite alternate;
+}
+
+@keyframes shine {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: auto;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(38px, 10vw, 62px);
+  color: #ffd9f5;
+  text-shadow: 0 0 25px #e58bff;
+}
+
+.subtitle {
+  color: #e8c9f4;
+  font-size: 18px;
+}
+
+button {
+  border: 1px solid #f2c5ff;
+  background: linear-gradient(135deg,#a34dbb,#6544a4);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#welcome {
+  padding-top: 13vh;
+  min-height: 90vh;
+}
+
+#universe {
+  display: none;
+}
+
+.message {
+  background: #ffffff12;
+  border: 1px solid #ffffff35;
+  border-radius: 20px;
+  padding: 22px;
+  margin: 25px 0;
+  line-height: 1.8;
+  font-size: 18px;
+  backdrop-filter: blur(8px);
+}
+
+.planets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.planet {
+  min-height: 145px;
+  border-radius: 20px;
+  border: 1px solid #ffffff35;
+  background: #ffffff12;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.planet span {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.planet p {
+  margin: 0;
+  color: #f4dafa;
+}
+
+#discovery {
+  display: none;
+  background: #241735;
+  border: 1px solid #d8a6ed;
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.photo-frame {
+  width: 100%;
+  min-height: 180px;
+  border: 2px dashed #d9a9ee;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #e8c9f4;
+  margin-top: 15px;
+}
+
+.photo-frame img {
+  max-width: 100%;
+  max-height: 350px;
+  border-radius: 14px;
+}
+
+footer {
+  margin-top: 65px;
+  color: #d8b9e5;
+  font-style: italic;
+}
+
+@media(max-width:380px) {
+  .planets { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<main>
+
+<section id="welcome">
+  <div style="font-size:65px">🌙✨</div>
+  <h1>El universo de Liss</h1>
+  <p class="subtitle">Un pequeño mundo creado para ti ❤️</p>
+
+  <div class="message">
+    Creé este universo para ti.<br>
+    ¿Por qué?<br><br>
+    Porque eres mi mundo entero,
+    mi güera. ❤️
+    <br><br>
+    — Daniel
+  </div>
+
+  <button onclick="startUniverse()">
+    Entrar a mi universo ✨
+  </button>
+</section>
+
+<section id="universe">
+  <h1 style="font-size:38px">Bienvenida, Liss ❤️</h1>
+  <p class="subtitle">
+    Hay pequeños secretos escondidos entre las estrellas...
+  </p>
+
+  <div class="message">
+    Aunque exista distancia entre nosotros,
+    quiero que recuerdes que siempre hay
+    un pedacito de mí acompañándote.
+  </div>
+
+  <h2>🌌 Explora tus planetas</h2>
+
+  <div class="planets">
+    <button class="planet" onclick="showMessage(1)">
+      <span>📸</span>
+      <p>Planeta de los recuerdos</p>
+    </button>
+
+    <button class="planet" onclick="showMessage(2)">
+      <span>💌</span>
+      <p>Planeta de los mensajes</p>
+    </button>
+
+    <button class="planet" onclick="showMessage(3)">
+      <span>🌙</span>
+      <p>La luna de Liss</p>
+    </button>
+
+    <button class="planet" onclick="showMessage(4)">
+      <span>❤️</span>
+      <p>Planeta de los corazones</p>
+    </button>
+  </div>
+
+  <div id="discovery">
+    <h2 id="discoveryTitle">✨ Un secreto</h2>
+    <p id="discoveryText"></p>
+    <div id="photoArea"></div>
+    <button onclick="closeMessage()">Seguir explorando</button>
+  </div>
+
+  <div class="message" style="margin-top:35px">
+    🎵 Nuestra música
+    <p style="font-size:14px">
+      Pronto podremos escuchar aquí tu canción elegida.
+    </p>
+    <audio id="music" controls loop style="width:100%">
+      Tu navegador no admite audio.
+    </audio>
+    <p style="font-size:12px">
+      La canción se añadirá cuando elijas el archivo musical.
+    </p>
+  </div>
+
+  <footer>
+    Hecho con amor, desde mi mundo hasta el tuyo.
+    <br><br>
+    Daniel ❤️ Liss
+  </footer>
+</section>
+
+</main>
+
+<script>
+const starField = document.getElementById("stars");
+
+for(let i=0; i<100; i++){
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random()*100 + "%";
+  star.style.top = Math.random()*100 + "%";
+  star.style.width = (Math.random()*3+1)+"px";
+  star.style.height = star.style.width;
+  star.style.animationDelay = Math.random()*3+"s";
+  starField.appendChild(star);
+}
+
+function startUniverse(){
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("universe").style.display="block";
+  window.scrollTo(0,0);
+}
+
+const secrets = {
+  1: {
+    title:"📸 Nuestro planeta de recuerdos",
+    text:"Aquí guardaremos tus fotografías favoritas, mi güera. Cada imagen será un pequeño recuerdo que quiero regalarte."
+  },
+  2: {
+    title:"💌 Un mensaje para ti",
+    text:"Si pudiera cruzar cualquier distancia ahora mismo, elegiría estar contigo. Mientras llega ese día, quiero seguir encontrando formas de hacerte sonreír."
+  },
+  3: {
+    title:"🌙 Nuestra misma luna",
+    text:"Quizá estemos lejos, pero cuando mires la luna recuerda que yo también puedo estar mirándola. Hay cosas que la distancia no puede separar."
+  },
+  4: {
+    title:"❤️ Mi lugar favorito",
+    text:"No necesito un universo entero para ser feliz. Me basta saber que existes y que puedo compartir mi vida contigo."
+  }
+};
+
+function showMessage(number){
+  const secret = secrets[number];
+  document.getElementById("discoveryTitle").textContent=secret.title;
+  document.getElementById("discoveryText").textContent=secret.text;
+  document.getElementById("photoArea").innerHTML="";
+  document.getElementById("discovery").style.display="block";
+  document.getElementById("discovery").scrollIntoView({behavior:"smooth"});
+}
+
+function closeMessage(){
+  document.getElementById("discovery").style.display="none";
+}
+</script>
+</body>
+</html>
