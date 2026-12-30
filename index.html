@@ -161,6 +161,8 @@ button:active{transform:scale(.96)}
   right:10px;
 }
 
+audio{margin-top:12px}
+
 footer{
   margin-top:65px;
   color:#d8b9e5;
@@ -257,15 +259,16 @@ footer{
     🎵 Nuestra música
 
     <p style="font-size:14px">
-      Aquí podremos escuchar nuestra canción.
+      Una canción para acompañar nuestro universo.
     </p>
 
-    <audio id="music" controls loop style="width:100%">
+    <audio id="music" controls loop preload="metadata" style="width:100%">
+      <source src="Colmillo%20Norte%C3%B1o%20-%20Sue%C3%B1o%20Guajiro%20%28Lyric%20Video%29%28M4A_128K%29.m4a" type="audio/mp4">
       Tu navegador no admite audio.
     </audio>
 
     <p style="font-size:12px">
-      Pronto añadiremos nuestra canción especial. ❤️
+      Cada canción me recuerda a ti. ❤️
     </p>
   </div>
 
@@ -335,7 +338,6 @@ text:"No necesito un universo entero para ser feliz. Me basta saber que existes 
 };
 
 function showMessage(number){
-
   const secret=secrets[number];
 
   document.getElementById("discoveryTitle").textContent=secret.title;
@@ -345,14 +347,11 @@ function showMessage(number){
   area.innerHTML="";
 
   if(number===1){
-
     const gallery=document.createElement("div");
     gallery.className="gallery";
 
     photos.forEach((filename,index)=>{
-
       const img=document.createElement("img");
-
       img.src="fotos/"+filename;
       img.alt="Recuerdo "+(index+1);
       img.loading="lazy";
@@ -366,7 +365,6 @@ function showMessage(number){
       };
 
       gallery.appendChild(img);
-
     });
 
     area.appendChild(gallery);
