@@ -274,10 +274,11 @@ function startUniverse(){
 }
 
 const secrets = {
-  1: {
-    title:"📸 Nuestro planeta de recuerdos",
-    text:"Aquí guardaremos tus fotografías favoritas, mi güera. Cada imagen será un pequeño recuerdo que quiero regalarte."
-  },
+1: {
+    title:"📸 Un recuerdo de mi güera",
+    text:"No necesito tenerte cerca para admirar lo hermosa que eres. Esta fotografía es uno de mis pequeños tesoros.",
+    photo:"amor.jpg"
+},
   2: {
     title:"💌 Un mensaje para ti",
     text:"Si pudiera cruzar cualquier distancia ahora mismo, elegiría estar contigo. Mientras llega ese día, quiero seguir encontrando formas de hacerte sonreír."
@@ -302,7 +303,10 @@ function showMessage(number){
 }
 
 function closeMessage(){
-  document.getElementById("discovery").style.display="none";
+  document.getElementById("photoArea").innerHTML =
+  secret.photo
+  ? '<img src="' + secret.photo + '" alt="Liss">'
+  : "";
 }
 </script>
 </body>
